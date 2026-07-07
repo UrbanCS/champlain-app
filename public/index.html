@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b6b73">
+    <meta name="description" content="Application citoyenne du Canton de Champlain pour les nouvelles, activités et offres d'emploi.">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <title>Canton de Champlain</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <a class="skip-link" href="#contenu">Aller au contenu</a>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <div>
+            <p class="eyebrow">Application citoyenne</p>
+            <h1>Canton de Champlain</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="status-pill" id="pwaStatus">Navigateur</span>
+          <button class="icon-button" id="refreshFeed" type="button" title="Actualiser les éléments" aria-label="Actualiser les éléments">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="contenu">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Champlain, Ontario</p>
+            <h2>Nouvelles, activités et emplois au même endroit.</h2>
+            <p>Recevez seulement les avis qui vous intéressent.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="river-line"></div>
+            <div class="landmark">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="category-strip" aria-label="Catégories">
+          <article class="category-card">
+            <span class="category-icon news" aria-hidden="true"></span>
+            <div>
+              <h3>Nouvelles et avis</h3>
+              <p id="newsCount">Chargement</p>
+            </div>
+          </article>
+          <article class="category-card">
+            <span class="category-icon events" aria-hidden="true"></span>
+            <div>
+              <h3>Activités et évènements</h3>
+              <p id="eventsCount">Chargement</p>
+            </div>
+          </article>
+          <article class="category-card">
+            <span class="category-icon jobs" aria-hidden="true"></span>
+            <div>
+              <h3>Offres d'emploi</h3>
+              <p id="jobsCount">Chargement</p>
+            </div>
+          </article>
+        </section>
+
+        <div class="two-column">
+          <section class="panel" aria-labelledby="installTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Installation</p>
+                <h2 id="installTitle">Installer la PWA</h2>
+              </div>
+              <span class="status-dot" id="installDot" aria-hidden="true"></span>
+            </div>
+            <p class="status-line" id="installStatus">Vérification de l'installation.</p>
+            <div class="button-row">
+              <button class="primary-button" id="installAppButton" type="button" hidden>Installer l'application</button>
+              <button class="secondary-button" id="iosInstallButton" type="button" hidden>Comment installer sur iPhone</button>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="notificationTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Notifications</p>
+                <h2 id="notificationTitle">Alertes personnalisées</h2>
+              </div>
+              <span class="status-dot" id="notificationDot" aria-hidden="true"></span>
+            </div>
+            <p class="status-line" id="notificationStatus">Les notifications ne sont pas activées.</p>
+            <div class="button-row">
+              <button class="primary-button" id="enableNotifications" type="button">Activer les notifications</button>
+              <button class="secondary-button" id="disableNotifications" type="button" hidden>Désactiver</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="preferencesTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Préférences</p>
+              <h2 id="preferencesTitle">Choix des catégories</h2>
+            </div>
+            <button class="secondary-button compact" id="savePreferences" type="button">Sauvegarder</button>
+          </div>
+
+          <fieldset class="preset-grid">
+            <legend>Profils de notification</legend>
+            <label class="preset-option">
+              <input type="radio" name="preferencePreset" value="all" checked>
+              <span>Toutes les notifications</span>
+            </label>
+            <label class="preset-option">
+              <input type="radio" name="preferencePreset" value="news">
+              <span>Nouvelles seulement</span>
+            </label>
+            <label class="preset-option">
+              <input type="radio" name="preferencePreset" value="events">
+              <span>Activités seulement</span>
+            </label>
+            <label class="preset-option">
+              <input type="radio" name="preferencePreset" value="jobs">
+              <span>Offres d'emploi seulement</span>
+            </label>
+            <label class="preset-option">
+              <input type="radio" name="preferencePreset" value="custom">
+              <span>Choix personnalisé</span>
+            </label>
+          </fieldset>
+
+          <div class="custom-preferences" id="customPreferences" aria-label="Catégories personnalisées">
+            <label><input type="checkbox" value="news" checked> Nouvelles et avis</label>
+            <label><input type="checkbox" value="events" checked> Activités et évènements</label>
+            <label><input type="checkbox" value="jobs" checked> Offres d'emploi</label>
+          </div>
+          <p class="status-line" id="preferencesStatus">Préférences prêtes.</p>
+        </section>
+
+        <section class="feed-section" aria-labelledby="feedTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Site officiel</p>
+              <h2 id="feedTitle">Derniers éléments détectés</h2>
+            </div>
+            <div class="filter-buttons" role="group" aria-label="Filtrer les éléments">
+              <button type="button" class="filter-button active" data-filter="all">Tout</button>
+              <button type="button" class="filter-button" data-filter="news">Nouvelles</button>
+              <button type="button" class="filter-button" data-filter="events">Activités</button>
+              <button type="button" class="filter-button" data-filter="jobs">Emplois</button>
+            </div>
+          </div>
+          <div class="feed-grid" id="feedGrid" aria-live="polite">
+            <div class="empty-state">Chargement des derniers éléments.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="ios-dialog" id="iosDialog">
+      <form method="dialog">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">iPhone et iPad</p>
+            <h2>Installation Safari</h2>
+          </div>
+          <button class="icon-button" value="close" type="submit" aria-label="Fermer">×</button>
+        </div>
+        <ol class="install-steps">
+          <li>Appuie sur le bouton Partager dans Safari.</li>
+          <li>Choisis Ajouter à l'écran d'accueil.</li>
+          <li>Appuie sur Ajouter.</li>
+          <li>Ouvre ensuite l'application depuis ton écran d'accueil pour activer les notifications.</li>
+        </ol>
+      </form>
+    </dialog>
+
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

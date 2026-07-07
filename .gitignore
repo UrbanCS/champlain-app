@@ -1,0 +1,5 @@
+/api/config/private.php
+/vendor/
+/composer.lock
+.DS_Store
+Thumbs.db
